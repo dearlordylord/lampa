@@ -9,10 +9,8 @@
           "layout": "1,4,5,2",
           "icon": "movie",
           "label": "KinoPub",
-          "action": "link:https://dearlordylord.github.io/lampa/?v=runtime20261220",
-          "iconSize": "medium",
-          "focus": true,
-          "execute": true
+          "action": "link:https://dearlordylord.github.io/lampa/?v=13",
+          "iconSize": "medium"
         },
         {
           "type": "button",
@@ -23,11 +21,10 @@
           "iconSize": "medium"
         }
       ],
-      "transparent": true,
-      "action": "link:https://dearlordylord.github.io/lampa/?v=runtime20261220"
+      "transparent": true
     }
   ],
-  "version": "2026.11.05.12",
+  "version": "2026.12.20.13",
   "background": "https://dearlordylord.github.io/lampa/msx/assets/spirited-away-train.jpg",
   "transparent": true,
   "extension": "Унесённые призраками · Studio Ghibli",

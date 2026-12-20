@@ -103,8 +103,7 @@
   // Logs previously included activation codes and signed playback URLs.
   var Logger = (function () {
     function noop() {}
-    function trace(level) { return function(tag,msg,data) { try { if(window.KpSearchDiagnostics)window.KpSearchDiagnostics.trace(level,tag,msg,data); } catch(e){} }; }
-    return { debug: trace('debug'), info: trace('info'), warn: trace('warn'), error: trace('error'),
+    return { debug: noop, info: noop, warn: noop, error: noop,
       reload: noop, flush: noop, session: function () { return ''; } };
   })();
 
@@ -2419,7 +2418,6 @@
           }
         }
       } catch (e) { Logger.warn('source', 'audio sample dump failed', String(e)); }
-      if(window.KpSearchDiagnostics)window.KpSearchDiagnostics.item(item);
       raw = item;
       extractData(item);
       buildFilter();
@@ -4424,7 +4422,6 @@
 
     if (window.KpAudioDiagnostics) window.KpAudioDiagnostics.attach(Lampa);
     Logger.info('boot', 'kp.js initialized');
-    if(window.KpSearchDiagnostics)window.KpSearchDiagnostics.bind(Lampa,launchActivity,resetTemplates);
   }
 
   startPlugin();

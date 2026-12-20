@@ -1,5 +1,5 @@
 {
-  "build": "2026.11.05.12",
+  "build": "2026.12.20.13",
   "upstream_lampa": "yumata/lampa@02df3448ec9139b77ff1f5603785591fe6b4419b",
   "plugin": "dearlordylord/lampa_kinopub@53afc967204fab47e4008f0848aa97b47ebe8290",
   "jquery": {
@@ -7,10 +7,10 @@
     "source": "https://code.jquery.com/jquery-3.7.1.js"
   },
   "sha256": {
-    "app.min.js": "8d7243de3f43ba1e2765ddf8235bc87d71b6595057369e6468294aaab6b84445",
+    "app.min.js": "87326484389a5542a9f76aee7f856f1d5200e35cf07865f532d96e5d9277f210",
     "plugins/kinopub.js": "2c25ab59998eb32ab8345784b0a374c29fe1e20aad922dd22f9df93ef9f7eef4",
     "personal/bootstrap.js": "8e3f47bf49b8b9f35493c43be6193f1b71fda569f0d7e2320bf4ba65fb567805",
-    "personal/loader.js": "66c764d4d4572beaa9f78f327dfeb6c938fd0b96f26dddfe2578106fe9900954",
+    "personal/loader.js": "21a0d4b54f850f40660400499b79be4b632b67ab22110ff5aaf1e8caeebba9af",
     "vender/jquery/jquery.js": "78a85aca2f0b110c29e0d2b137e09f0a1fb7a8e554b499f740d6744dc8962cfe",
     "personal/diagnostics.js": "617575c925e9e6643f05ff33322f07f43864174ea82f604f5eeec4d87a8c483d"
   }
