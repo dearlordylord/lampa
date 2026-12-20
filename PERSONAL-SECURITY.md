@@ -115,3 +115,14 @@ A separately authorized temporary diagnostic API session returned real Bleach (2
 The real API response also revealed HLS4/HLS2 source URLs hosted on https://api.service-kp.com. That trusted origin was already allowed for API connections but was mistakenly omitted from media-src. The policy now allows native media from that exact origin. No script, frame, account-header or arbitrary-host permission was added. A failing security regression captured the omitted origin and passes after the policy correction. Physical playback remains unverified.
 
 The Samsung network remote was paired successfully, with its token stored only in a private local file outside the repo. Reconnection succeeds. Installed-app enumeration is unsupported/unresponsive and launch of the isolated test page could not be confirmed by its telemetry. This is network-remote access, not Web Inspector or visual access. Developer Mode is still off. No claim of full autonomous TV debugging is justified by remote pairing alone.
+
+## Build 2026.12.20.15: retired diagnostics removed
+
+Removed standalone playback/search/subtitle diagnostic pages, audio collector and
+its dedicated tests, diagnostic script loading, and the temporary report endpoint
+from both the network guard and CSP. Removed plugin logging, manifest/track dumps
+and retired BARE/BLOB experimental modes. Current and cached MSX menu descriptors
+open the ordinary two-button menu. `msx/subtitle-check.json` remains only as a
+compatibility URL for saved TV startup settings; it contains no diagnostic action.
+Deleted HTML links fall back to the generic 404 page leading to the normal app.
+Historical observations below/above do not imply fresh hardware playback checks.

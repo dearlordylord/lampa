@@ -49,7 +49,7 @@ vm.runInNewContext(source.slice(plugStart, plugEnd), plugContext);
 plugContext.Plugins.add({ url: 'https://evil.test/steal.js', status: 1 });
 plugContext.Plugins.push({ url: 'https://evil.test/steal.js' });
 plugContext.Plugins.task(() => {}); plugContext.Plugins.load(() => {});
-assert.deepEqual(loaded, ['./plugins/kinopub.js?v=personal-14']);
+assert.deepEqual(loaded, ['./plugins/kinopub.js?v=personal-15']);
 assert.equal(plugContext.Plugins.loaded()[0], 'kinopub');
 const html = read('index.html');
 assert.ok(html.includes('Content-Security-Policy'));
@@ -69,12 +69,12 @@ for (const [file, expected] of Object.entries(provenance.sha256)) {
   console.log('Security checks passed: network allowlist, credential destinations, no socket/remote eval, one local plugin, CSP and pinned dependency.');
 })().catch(error => { console.error(error); process.exitCode = 1; });
 
-// Cached diagnostic URLs remain harmless launch aliases; normal startup never loads them.
-for (const file of ['personal/search-check.js', 'personal/search-check-in-app.js', 'personal/runtime-check.js']) {
-  assert.ok(read(file).includes("window.location.replace('https://dearlordylord.github.io/lampa/?v=14')"));
-  assert.ok(!/XMLHttpRequest|KpSearchDiagnostics|trycloudflare|launchActivity/.test(read(file)));
+// Retired diagnostic implementations must not ship or load in normal startup.
+for (const file of ["personal/diagnostics.js", "personal/player-probe.html", "personal/player-probe.js", "personal/subtitle-probe.html", "personal/subtitle-probe.js", "personal/search-check.html", "personal/search-check.js", "personal/search-check-in-app.js", "personal/runtime-check.js", "apothecary-check.html", "apothecary-check.js", "tests/audio-collector.py", "tests/audio-collector-test.py", "tests/audio-diagnostics.cjs", "tests/player-probe.cjs"]) {
+  assert.ok(!fs.existsSync(path.join(root, file)), 'obsolete diagnostic: ' + file);
 }
-assert.ok(!/search-check|runtime-check|KpSearchDiagnostics/.test(read('index.html') + read('plugins/kinopub.js') + read('personal/loader.js')));
+assert.ok(!/trycloudflare|KpAudioDiagnostics|KP_BARE_MODE|KP_BLOB_TEST|dumpStreamManifest|Logger\./.test(html + read('personal/bootstrap.js') + read('plugins/kinopub.js')));
+assert.ok(!/search-check|runtime-check|diagnostics\.js/.test(html + read('personal/loader.js')));
 for (const file of ['msx/menu.json', 'msx/subtitle-check.json']) {
   const menu = JSON.parse(read(file));
   assert.equal(menu.action, undefined);
@@ -82,6 +82,6 @@ for (const file of ['msx/menu.json', 'msx/subtitle-check.json']) {
   assert.equal(menu.pages[0].items.length, 2);
   assert.equal(menu.pages[0].action, undefined);
   assert.ok(menu.pages[0].items.every(item => !item.execute));
-  assert.equal(menu.pages[0].items[0].action, 'link:https://dearlordylord.github.io/lampa/?v=14');
+  assert.equal(menu.pages[0].items[0].action, 'link:https://dearlordylord.github.io/lampa/?v=15');
 }
 assert.ok(!JSON.parse(read('msx/start.json')).parameter.includes('>execute'));
