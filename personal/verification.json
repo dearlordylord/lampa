@@ -1,39 +1,19 @@
 {
-  "checked_utc": "2026-10-24T03:36:01.821548+00:00",
-  "build": "2026.10.24.7",
+  "checked_utc": "2026-12-20T16:52:30.818940+00:00",
+  "build": "2026.12.20.15",
   "checks": {
     "app.min.js": "sha256 matches",
     "plugins/kinopub.js": "sha256 matches",
     "personal/bootstrap.js": "sha256 matches",
     "personal/loader.js": "sha256 matches",
     "vender/jquery/jquery.js": "sha256 matches",
-    "personal/diagnostics.js": "sha256 matches",
     "index.html": "CSP and personal loader published",
     "msx launcher": "raw-GitHub descriptor and content action verified",
     "guide.html": "published with launcher instructions"
   },
-  "live_anonymous_checks": {
-    "KinoPub_CORS": "200 with allow-origin and Authorization preflight support",
-    "KinoPub_device_code": "200, five-character user_code; not activated or stored",
-    "TMDB_direct": "200 with movie metadata and CORS permission"
-  },
-  "manual_local_Chrome_build": "2026.10.23.1 (startup verification before audio fix)",
-  "manual_local_Chrome": [
-    "catalog and posters rendered",
-    "KinoPub settings rendered",
-    "actual OAuth code modal rendered; closed without activation"
-  ],
   "not_verified": [
-    "real-user account activation",
-    "Samsung hardware playback",
-    "Samsung app-store availability",
-    "MSX application UI on TV",
-    "Bleach API response/audio playback with a real account"
-  ],
-  "audio_protocol": {
-    "source": "CDNServices public player chunk, inspected as text",
-    "change": "Independent legacy HLS audio-in-path selector, applied to primary, quality and fallback URLs",
-    "local_checks": "49 plugin checks and audio/network security checks passed",
-    "not_verified": "Audible Japanese with build 7 on Samsung; standalone replacement not built"
-  }
+    "account activation",
+    "Samsung hardware playback in this build",
+    "English catalogue search on the physical TV"
+  ]
 }
