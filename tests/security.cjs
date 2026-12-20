@@ -77,6 +77,7 @@ for (const file of ['personal/search-check.js', 'personal/search-check-in-app.js
 assert.ok(!/search-check|runtime-check|KpSearchDiagnostics/.test(read('index.html') + read('plugins/kinopub.js') + read('personal/loader.js')));
 for (const file of ['msx/menu.json', 'msx/subtitle-check.json']) {
   const menu = JSON.parse(read(file));
+  assert.equal(menu.action, undefined);
   assert.equal(menu.pages.length, 1);
   assert.equal(menu.pages[0].items.length, 2);
   assert.equal(menu.pages[0].action, undefined);
