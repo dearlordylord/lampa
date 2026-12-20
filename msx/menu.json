@@ -10,7 +10,9 @@
           "icon": "movie",
           "label": "KinoPub",
           "action": "link:https://dearlordylord.github.io/lampa/personal/search-check.html?v=20261219",
-          "iconSize": "medium"
+          "iconSize": "medium",
+          "focus": true,
+          "execute": true
         },
         {
           "type": "button",
