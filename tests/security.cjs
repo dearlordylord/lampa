@@ -68,3 +68,19 @@ for (const [file, expected] of Object.entries(provenance.sha256)) {
   assert.equal(await window.fetch('https://cdn2cdn.com/master.m3u8'), 'ok');
   console.log('Security checks passed: network allowlist, credential destinations, no socket/remote eval, one local plugin, CSP and pinned dependency.');
 })().catch(error => { console.error(error); process.exitCode = 1; });
+
+// Cached diagnostic URLs remain harmless launch aliases; normal startup never loads them.
+for (const file of ['personal/search-check.js', 'personal/search-check-in-app.js', 'personal/runtime-check.js']) {
+  assert.ok(read(file).includes("window.location.replace('https://dearlordylord.github.io/lampa/?v=13')"));
+  assert.ok(!/XMLHttpRequest|KpSearchDiagnostics|trycloudflare|launchActivity/.test(read(file)));
+}
+assert.ok(!/search-check|runtime-check|KpSearchDiagnostics/.test(read('index.html') + read('plugins/kinopub.js') + read('personal/loader.js')));
+for (const file of ['msx/menu.json', 'msx/subtitle-check.json']) {
+  const menu = JSON.parse(read(file));
+  assert.equal(menu.pages.length, 1);
+  assert.equal(menu.pages[0].items.length, 2);
+  assert.equal(menu.pages[0].action, undefined);
+  assert.ok(menu.pages[0].items.every(item => !item.execute));
+  assert.equal(menu.pages[0].items[0].action, 'link:https://dearlordylord.github.io/lampa/?v=13');
+}
+assert.ok(!JSON.parse(read('msx/start.json')).parameter.includes('>execute'));
